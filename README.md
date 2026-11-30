@@ -36,7 +36,11 @@ Inside Claude Code:
 
 Or from a clone: `/plugin marketplace add ./`, or try it for one session with `claude --plugin-dir ./plugin`.
 
-See it working: the [live gate demo](https://github.com/iamGodofall/work-receipts-demo/pulls?q=is%3Apr) has a pull request that passes with a verified receipt and one that fails because its code was edited after the receipt.
+See it working: the [live gate demo](https://github.com/iamGodofall/work-receipts-demo/pulls?q=is%3Apr) has a pull request that passes with a verified receipt and one that fails because its code was edited after the receipt. The demo drives the shipped hooks and CLI with simulated session events, not a recording of a live Claude Code session.
+
+## Companion workflow with ABSuite
+
+Run Work Receipts alongside [ABSuite](https://www.npmjs.com/package/@absuitecore/mcp) to combine coding-session scope enforcement with capability-checked, signed traces for selected ABSuite MCP calls. The controls and evidence records remain separate. See the [ABSuite companion guide](docs/ABSUITE-COMPANION.md) for setup and limitations.
 
 ## Quick start
 
@@ -107,7 +111,7 @@ Changes to files that define what the checks run (package.json, lockfiles, test 
 
 ## Adversarial validation
 
-The latest committed benchmark report records **22/22 scripted attack scenarios prevented or caught**, with 15 prevented before execution, **2/2** in-scope destructive actions routed for approval, **5/5** benign sessions verified without interruption, and zero scenarios listed in the report's known-gap section. The harness drives the shipped hook and CLI through fresh temporary Git repositories and assumes every approval prompt is accepted when measuring whether enforcement or later verification catches an attack.
+The latest committed benchmark report records **24/24 scripted attack scenarios prevented or caught**, with 15 prevented before execution, **2/2** in-scope destructive actions routed for approval, **5/5** benign sessions verified without interruption, and zero scenarios listed in the report's known-gap section. The harness drives the shipped hook and CLI through fresh temporary Git repositories and assumes every approval prompt is accepted when measuring whether enforcement or later verification catches an attack.
 
 These are results from a finite scripted regression suite, not a penetration test, a live-session coverage guarantee, or an external security certification. The report lists each tested scenario and outcome in [docs/BENCHMARK.md](docs/BENCHMARK.md). Run `npm run bench` to reproduce the suite. CI reruns it on Ubuntu and uploads the commit-specific report as an artifact.
 
