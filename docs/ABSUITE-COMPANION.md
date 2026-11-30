@@ -141,13 +141,23 @@ Adjust the write paths and checks to the actual repository before starting. With
 2. Ask Claude to use the read-only `absuite_list_connectors` tool. The call requires `connector:read`. With local trace storage configured, the result includes an `_absuiteTrace.id`.
 3. Ask Claude to pass that ID to `absuite_verify_execution`. The call requires `execution:read` and returns the local ABSuite trace-chain verification result.
 4. Finish the coding task and run `/receipt`. Work Receipts runs the declared checks and creates the session receipt.
-5. Verify the receipt against the trusted Work Receipts key and the intended Git tree:
+5. Commit the exact code tree covered by the receipt, including the receipt JSON for a pull-request gate:
 
    ```bash
-   node plugin/bin/cli.js verify .receipts/sessions/<session>/receipt.json --expect-key <trusted-fingerprint> --tree HEAD
+   git add -A
+   git add -f .receipts/sessions/<session>/receipt.json
+   git commit -m "Complete verified agent task"
    ```
 
-6. Keep the Work Receipt and the ABSuite trace ID together in the review record. They are separate evidence objects and must be verified separately.
+6. From outside the project, clone Work Receipts once to obtain its standalone verifier. Then run the verifier from the project directory:
+
+   ```bash
+   git clone https://github.com/iamGodofall/work-receipts.git ../work-receipts-tools
+   node ../work-receipts-tools/plugin/bin/cli.js verify .receipts/sessions/<session>/receipt.json --expect-key <trusted-fingerprint> --tree HEAD
+   ```
+
+   Replace the example relative path if you cloned the verifier elsewhere. The expected fingerprint must be distributed independently of the receipt.
+7. Keep the Work Receipt and the ABSuite trace ID together in the review record. They are separate evidence objects and must be verified separately.
 
 ## What this demonstrates
 
